@@ -93,6 +93,10 @@ func main() {
 	pflag.IntVar(&cc.DebugPort, "debug-port", 0, "Port for debug server to dump internal cache. If 0, debug server is disabled.")
 	pflag.IntVar(&cc.AutoscalingSyncPeriodSeconds, "autoscaling-sync-period-seconds", util.AutoscalingSyncPeriodSeconds,
 		"Reconcile interval in seconds for the autoscaler. Smaller values react faster to traffic spikes but increase API server load. 0 falls back to the default (15).")
+	pflag.BoolVar(&cc.ConfiguratorHintsEnabled, "configurator-hints-enabled", false,
+		"Enable configurator hints feature gate. Default is false.")
+	pflag.BoolVar(&cc.CorrectionFeedbackEnabled, "correction-feedback-enabled", false,
+		"Enable correction feedback feature gate. Default is false.")
 	pflag.Parse()
 
 	cc.Controllers = parseControllers(controllers)

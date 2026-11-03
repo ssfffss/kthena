@@ -26,4 +26,6 @@ type Config struct {
 	KubeAPIBurst                 int
 	DebugPort                    int
 	AutoscalingSyncPeriodSeconds int
+	ConfiguratorHintsEnabled     bool
+	CorrectionFeedbackEnabled    bool
 }
